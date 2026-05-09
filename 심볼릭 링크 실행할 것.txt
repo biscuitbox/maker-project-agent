@@ -1,0 +1,39 @@
+관리자 권한 PowerShell에서 (일반 권한으로는 실패) 아래 3줄 실행할 것.
+
+  # === maker-project-agent 심볼릭 링크 설치 ===                                                                                                                                                                         
+  $source = "G:\내 드라이브\maker\claude-code\maker-project-agent"                                                                                                                                                       
+  $target = "$env:USERPROFILE\.claude\skills\maker-project-agent"
+  $skillsDir = Split-Path $target -Parent                                                                                                                                                                                
+                                                        
+  # 1. 원본 확인
+  if (-not (Test-Path $source)) {
+      Write-Error "원본 폴더 없음: $source"
+      return
+  }
+
+  # 2. skills 폴더 준비
+  if (-not (Test-Path $skillsDir)) {
+      New-Item -ItemType Directory -Path $skillsDir | Out-Null
+      Write-Host "생성됨: $skillsDir" -ForegroundColor Green
+  }
+
+  # 3. 기존 링크/폴더 제거 (있으면)
+  if (Test-Path $target) {
+      $existing = Get-Item $target -Force
+      if ($existing.LinkType -eq "SymbolicLink") {
+          $existing.Delete()
+          Write-Host "기존 심볼릭 링크 제거됨" -ForegroundColor Yellow
+      } else {
+          Write-Error "$target 위치에 실제 폴더/파일이 있습니다. 수동으로 확인 후 삭제하세요."
+          return
+      }
+  }
+
+  # 4. 심볼릭 링크 생성
+  $link = New-Item -ItemType SymbolicLink -Path $target -Target $source
+  Write-Host "`n링크 생성 완료:" -ForegroundColor Green
+  Write-Host "  $($link.FullName) -> $($link.Target)"
+
+  # 5. 검증
+  Write-Host "`n--- 링크된 폴더 내용 ---"
+  Get-ChildItem $target | Select-Object Mode, Name | Format-Table -AutoSize
