@@ -84,30 +84,33 @@
 
 - **권장**: Windows 심볼릭 링크 — `install-skill-link.bat` 실행 (관리자 권한 또는 개발자 모드)
 - **대체**: 폴더 복사 → `~/.claude/skills/maker-project-agent/`
-- **위치**: Google Drive 동기화 폴더 (`G:\내 드라이브\maker\claude-code\`)에 둘 것
+- **위치**: 로컬 작업 폴더 `C:\Users\SM\project\maker-project-agent\` 에 둘 것 (Google Drive 동기화 사용 안 함, git/GitHub로 버전 관리)
 
 ---
 
-## 6. 개별 메이커 프로젝트 폴더 위치 (권장)
+## 6. 개별 메이커 프로젝트 폴더 위치 (규칙)
 
-이 스킬은 **도구**이고, 실제 프로젝트는 **별도 폴더**에 둡니다:
+이 스킬은 **도구**이고, 실제 프로젝트는 **별도 폴더**에 둡니다. 도구·프로젝트 모두 `C:\Users\SM\project\` 하위 로컬 경로를 기본값으로 합니다 (Google Drive 사용 안 함).
 
 ```
-G:\내 드라이브\maker\
-├── claude-code\
-│   └── maker-project-agent\         ← 이 스킬 (도구)
-└── projects\                         ← 실제 프로젝트 (작업물)
-    ├── smart-planter\
-    │   ├── CLAUDE.md                (보드/언어/통신 컨텍스트)
-    │   ├── docs\ (prd.md, bom.md, pinmap.md)
-    │   ├── pi\
-    │   ├── esp32\
-    │   └── hardware\
-    └── env-monitor\
-        └── ...
+C:\Users\SM\project\
+├── maker-project-agent\             ← 이 스킬 (도구)
+├── ai-time-machine-radio\           ← 실제 프로젝트
+│   ├── .git\                        (각 프로젝트 독립 git 저장소, GitHub 원격 사용)
+│   ├── CLAUDE.md                    (보드/언어/통신 컨텍스트)
+│   ├── docs\ (prd.md, bom.md, pinmap.md)
+│   ├── pi\
+│   ├── esp32\
+│   └── hardware\
+├── smart-planter\
+└── env-monitor\
 ```
 
-각 프로젝트의 `CLAUDE.md`에는 보드 모델, 언어, 통신 방식, 사용자 모드(초보자/숙련자)를 명시하여 매 대화에서 같은 질문이 반복되지 않도록 합니다.
+규칙:
+- 사용자가 새 메이커 프로젝트를 시작하면 슬러그(예: `smart-planter`) 폴더를 `C:\Users\SM\project\<슬러그>\` 로 만들고, 그 안에 `CLAUDE.md`·`docs/prd.md` 등을 배치한다.
+- 각 프로젝트는 **독립된 git 저장소**로 운영하며 GitHub 원격을 사용한다 (Google Drive 동기화는 더 이상 사용하지 않음).
+- 사용자가 다른 경로(예: Desktop)를 명시한 경우에만 그 경로를 따른다. 그 외에는 위 규칙이 기본값.
+- 각 프로젝트의 `CLAUDE.md`에는 보드 모델, 언어, 통신 방식, 사용자 모드(초보자/숙련자)를 명시하여 매 대화에서 같은 질문이 반복되지 않도록 한다.
 
 ---
 

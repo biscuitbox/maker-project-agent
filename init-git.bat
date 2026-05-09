@@ -5,11 +5,11 @@ setlocal EnableDelayedExpansion
 REM ============================================================
 REM  Maker Project Agent - Git 초기 설정 스크립트
 REM ============================================================
-REM  G:\내 드라이브\maker\claude-code\maker-project-agent 안에서
+REM  C:\Users\SM\project\maker-project-agent 안에서
 REM  Git 저장소를 초기화하고 .gitignore를 만듭니다.
 REM ============================================================
 
-set "WORKDIR=G:\내 드라이브\maker\claude-code\maker-project-agent"
+set "WORKDIR=C:\Users\SM\project\maker-project-agent"
 
 echo.
 echo ========================================
@@ -86,13 +86,6 @@ echo.
 echo # macOS
 echo .DS_Store
 echo.
-echo # Google Drive
-echo *.gdoc
-echo *.gsheet
-echo *.gslides
-echo .tmp.driveupload/
-echo .tmp.drivedownload/
-echo.
 echo # 에디터
 echo .vscode/
 echo .idea/
@@ -118,11 +111,9 @@ echo      cd "%WORKDIR%"
 echo      git add .
 echo      git commit -m "Initial commit: maker-project-agent skill"
 echo.
-echo  ※ Google Drive 동기화 환경에서 Git을 쓸 때 주의:
-echo    - Drive는 .git 폴더 내부 파일도 동기화하려고 합니다.
-echo    - 두 PC에서 동시에 작업하지 마세요 (충돌 위험).
-echo    - 가능하면 한 PC에서만 git 작업, 다른 PC는 읽기 전용으로 사용.
-echo    - 또는 GitHub 등 원격 저장소를 두고 push/pull로 동기화하는 것이 안전.
+echo  ※ GitHub 원격 저장소를 추가하려면:
+echo      git remote add origin https://github.com/^<user^>/maker-project-agent.git
+echo      git push -u origin main
 echo.
 pause
 endlocal

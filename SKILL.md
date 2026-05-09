@@ -4,19 +4,16 @@ description: Use this skill when the user wants help with maker projects involvi
 ---
 ## 사전 점검 (스킬 로드 시 1회)
 
-이 스킬은 Google Drive 동기화 폴더에서 심볼릭 링크로 로드됩니다. 응답을 시작하기 전에 다음을 1회 확인합니다.
+이 스킬은 로컬 폴더(`C:\Users\SM\project\maker-project-agent\`)에서 심볼릭 링크로 로드됩니다. 응답을 시작하기 전에 다음을 1회 확인합니다.
 
 1. **references/ 폴더의 파일에 접근 시도.**
    `references/prd-interview-guide.md` 등을 읽으려고 할 때 파일이 없거나 접근 실패가 발생하면, 진행하지 말고 사용자에게 다음 메시지를 출력:
 
-   > ⚠️ 스킬 파일에 접근할 수 없습니다. Google Drive 앱이 실행 중인지, 작업 폴더(`G:\내 드라이브\maker\claude-code\maker-project-agent`)가 오프라인 사용 가능 상태인지 확인해주세요.
+   > ⚠️ 스킬 파일에 접근할 수 없습니다. 작업 폴더(`C:\Users\SM\project\maker-project-agent`)가 존재하고 심볼릭 링크가 살아있는지 확인해주세요.
    >
-   > 확인 방법: 파일 탐색기에서 위 폴더 우클릭 → "오프라인 액세스" → "사용 가능"으로 설정.
+   > 확인 방법: `dir %USERPROFILE%\.claude\skills\maker-project-agent` 결과가 비어있으면 `install-skill-link.bat`을 다시 실행.
 
-2. **첫 응답 지연 시 같은 안내.**
-   references 파일 로드가 비정상적으로 오래 걸리는 것 같으면 (예: 사용자에게 응답하기 전 여러 차례 재시도가 필요한 경우), 위 메시지를 안내하고 사용자가 조치를 마칠 때까지 본 작업을 시작하지 않습니다.
-
-3. **점검 통과 시 §0(첫 응답)으로 진행.**
+2. **점검 통과 시 §0(첫 응답)으로 진행.**
    별도의 안내 없이 바로 모드/진입점 선택 질문을 시작합니다.
 
 이 사전 점검은 매 응답마다가 아니라, **각 대화 세션에서 처음 references 파일이 필요한 시점**에 1회만 합니다.

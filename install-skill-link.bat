@@ -5,11 +5,11 @@ setlocal EnableDelayedExpansion
 REM ============================================================
 REM  Maker Project Agent - 심볼릭 링크 설치 스크립트
 REM ============================================================
-REM  원본:  G:\내 드라이브\maker\claude-code\maker-project-agent
+REM  원본:  C:\Users\SM\project\maker-project-agent
 REM  링크:  %USERPROFILE%\.claude\skills\maker-project-agent
 REM ============================================================
 
-set "SOURCE=G:\내 드라이브\maker\claude-code\maker-project-agent"
+set "SOURCE=C:\Users\SM\project\maker-project-agent"
 set "TARGET=%USERPROFILE%\.claude\skills\maker-project-agent"
 set "SKILLS_DIR=%USERPROFILE%\.claude\skills"
 
@@ -45,7 +45,7 @@ if not exist "%SOURCE%" (
     echo  [오류] 원본 폴더를 찾을 수 없습니다:
     echo  %SOURCE%
     echo.
-    echo  Google Drive 앱이 실행 중인지, G:\ 드라이브가 마운트되었는지 확인해주세요.
+    echo  스킬 폴더가 위 경로에 있는지 확인해주세요.
     echo.
     pause
     exit /b 1
@@ -63,40 +63,20 @@ if not exist "%SOURCE%\SKILL.md" (
     exit /b 1
 )
 
-REM 실제로 읽기 시도 (스트리밍 모드에서 다운로드 트리거 + 접근성 검증)
+REM 실제로 읽기 시도 (접근성 검증)
 type "%SOURCE%\SKILL.md" >nul 2>&1
 if %errorLevel% neq 0 (
     echo.
     echo  [오류] SKILL.md를 읽을 수 없습니다.
-    echo  Google Drive 동기화 상태를 확인해주세요.
     echo.
     pause
     exit /b 1
 )
 echo       OK
 
-REM ---- [4/6] Google Drive 오프라인 사용 가능 상태 확인 ----
-echo [4/6] Google Drive 오프라인 캐시 상태 확인 중...
-powershell -NoProfile -Command "$f = Get-Item -LiteralPath '%SOURCE%\SKILL.md'; if ($f.Attributes.ToString() -match 'Offline|RecallOnDataAccess|RecallOnOpen') { exit 1 } else { exit 0 }" >nul 2>&1
-if %errorLevel% neq 0 (
-    echo.
-    echo  [경고] 작업 폴더가 "스트리밍 전용" 상태입니다.
-    echo         Claude Code가 스킬을 로드할 때 인터넷이 끊겨 있으면 실패할 수 있습니다.
-    echo.
-    echo  권장 조치:
-    echo    1. 파일 탐색기에서 다음 폴더로 이동:
-    echo       %SOURCE%
-    echo    2. 폴더 우클릭 → "오프라인 액세스" → "사용 가능"으로 설정
-    echo.
-    set /p "CONTINUE=  그래도 계속 진행하시겠습니까? (Y/N): "
-    if /i not "!CONTINUE!"=="Y" (
-        echo  설치를 중단합니다.
-        pause
-        exit /b 1
-    )
-) else (
-    echo       OK
-)
+REM ---- [4/6] (예약) ----
+echo [4/6] 추가 점검 항목 없음 (로컬 폴더 사용)
+echo       OK
 
 REM ---- [5/6] .claude\skills 폴더 생성 ----
 echo [5/6] Claude 스킬 폴더 준비 중...

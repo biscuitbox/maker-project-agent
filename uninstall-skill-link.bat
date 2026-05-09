@@ -6,7 +6,7 @@ REM ============================================================
 REM  Maker Project Agent - 심볼릭 링크 제거 스크립트
 REM ============================================================
 REM  이 스크립트는 ~/.claude/skills/ 안의 링크만 제거합니다.
-REM  원본 (G:\내 드라이브\...)은 절대 건드리지 않습니다.
+REM  원본 (C:\Users\SM\project\maker-project-agent)은 절대 건드리지 않습니다.
 REM ============================================================
 
 set "TARGET=%USERPROFILE%\.claude\skills\maker-project-agent"
@@ -19,7 +19,7 @@ echo.
 echo  제거 대상: %TARGET%
 echo.
 echo  ※ 이 스크립트는 심볼릭 링크만 제거하며,
-echo    원본 폴더 (G:\내 드라이브\maker\claude-code\maker-project-agent)는
+echo    원본 폴더 (C:\Users\SM\project\maker-project-agent)는
 echo    그대로 유지됩니다.
 echo.
 
@@ -76,7 +76,7 @@ echo  제거 완료
 echo ========================================
 echo.
 echo  원본 폴더는 그대로 유지됩니다:
-echo  G:\내 드라이브\maker\claude-code\maker-project-agent
+echo  C:\Users\SM\project\maker-project-agent
 echo.
 pause
 endlocal

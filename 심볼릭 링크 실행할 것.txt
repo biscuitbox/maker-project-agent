@@ -1,7 +1,7 @@
 관리자 권한 PowerShell에서 (일반 권한으로는 실패) 아래 3줄 실행할 것.
 
   # === maker-project-agent 심볼릭 링크 설치 ===                                                                                                                                                                         
-  $source = "G:\내 드라이브\maker\claude-code\maker-project-agent"                                                                                                                                                       
+  $source = "C:\Users\SM\project\maker-project-agent"
   $target = "$env:USERPROFILE\.claude\skills\maker-project-agent"
   $skillsDir = Split-Path $target -Parent                                                                                                                                                                                
                                                         
